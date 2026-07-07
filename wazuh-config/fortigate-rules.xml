@@ -1,0 +1,221 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  FortiGate Log Forwarding Rules for Wazuh
+  Captures FortiGate syslog/CEF and parses into security alerts
+  Generated: 2026-07-07
+-->
+<group name="fortigate,firewall,">
+  
+  <!-- ==================== FortiGate General ==================== -->
+  
+  <!-- FortiGate syslog message received -->
+  <rule id="800100" level="5">
+    <if_sid>18101</if_sid>
+    <field name="program">fortigate|FortiGate</field>
+    <description>FortiGate: Log received from FortiGate firewall</description>
+    <group>fortigate,syslog,</group>
+  </rule>
+  
+  <!-- FortiGate CEF format -->
+  <rule id="800101" level="5">
+    <if_sid>18101</if_sid>
+    <decoded_as>cef</decoded_as>
+    <description>FortiGate: CEF formatted log received</description>
+    <group>fortigate,cef,</group>
+  </rule>
+  
+  <!-- ==================== FortiGate Traffic Logs ==================== -->
+  
+  <!-- Traffic - Allowed -->
+  <rule id="800200" level="3">
+    <if_sid>800100</if_sid>
+    <field name="action">accept|allowed</field>
+    <description>FortiGate Traffic: Connection allowed - $srcip → $dstip:$dstport</description>
+    <group>fortigate,traffic,</group>
+  </rule>
+  
+  <!-- Traffic - Denied -->
+  <rule id="800201" level="5">
+    <if_sid>800100</if_sid>
+    <field name="action">deny|denied|blocked</field>
+    <description>FortiGate Traffic: Connection denied - $srcip → $dstip:$dstport</description>
+    <group>fortigate,traffic,firewall,</group>
+  </rule>
+  
+  <!-- Traffic - Dropped -->
+  <rule id="800202" level="5">
+    <if_sid>800100</if_sid>
+    <field name="action">drop|dropped</field>
+    <description>FortiGate Traffic: Packet dropped - $srcip → $dstip:$dstport</description>
+    <group>fortigate,traffic,firewall,</group>
+  </rule>
+  
+  <!-- ==================== FortiGate Security Events ==================== -->
+  
+  <!-- FortiGate IDS/IPS Alert -->
+  <rule id="800300" level="12">
+    <if_sid>800100</if_sid>
+    <field name="type">ips|ids</field>
+    <description>FortiGate IPS: Intrusion detected from $srcip - Alert: $signature</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>fortigate,ips,attack,</group>
+  </rule>
+  
+  <!-- FortiGate Virus Detected -->
+  <rule id="800301" level="15">
+    <if_sid>800100</if_sid>
+    <field name="type">virus|malware|av</field>
+    <description>FortiGate AV: Malware detected from $srcip - Virus: $virus</description>
+    <mitre>
+      <id>T1204</id>
+    </mitre>
+    <group>fortigate,virus,malware,</group>
+  </rule>
+  
+  <!-- FortiGate Web Filter -->
+  <rule id="800302" level="8">
+    <if_sid>800100</if_sid>
+    <field name="type">webfilter|wf</field>
+    <description>FortiGate Web Filter: Blocked website access from $srcip - URL: $url</description>
+    <group>fortigate,webfilter,</group>
+  </rule>
+  
+  <!-- FortiGate Application Control -->
+  <rule id="800303" level="8">
+    <if_sid>800100</if_sid>
+    <field name="type">app-ctrl|application</field>
+    <description>FortiGate App Control: Application detected from $srcip - App: $application</description>
+    <group>fortigate,application,</group>
+  </rule>
+  
+  <!-- FortiGate SSL VPN -->
+  <rule id="800304" level="8">
+    <if_sid>800100</if_sid>
+    <field name="type">ssl-vpn|vpn</field>
+    <description>FortiGate VPN: SSL VPN connection from $srcip - User: $user</description>
+    <group>fortigate,vpn,</group>
+  </rule>
+  
+  <!-- FortiGate Login Success -->
+  <rule id="800305" level="5">
+    <if_sid>800100</if_sid>
+    <field name="type">login|event</field>
+    <field name="action">success|login</field>
+    <description>FortiGate Event: Successful login from $srcip - User: $user</description>
+    <group>fortigate,event,authentication,</group>
+  </rule>
+  
+  <!-- FortiGate Login Failure -->
+  <rule id="800306" level="10">
+    <if_sid>800100</if_sid>
+    <field name="type">login|event</field>
+    <field name="action">failure|failed|denied</field>
+    <description>FortiGate Event: Failed login attempt from $srcip - User: $user</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>fortigate,event,authentication,brute_force,</group>
+  </rule>
+  
+  <!-- ==================== FortiGate Critical Alerts ==================== -->
+  
+  <!-- FortiGate High CPU/Memory -->
+  <rule id="800400" level="10">
+    <if_sid>800100</if_sid>
+    <field name="type">system|event</field>
+    <field name="severity">critical|emergency|alert</field>
+    <description>FortiGate System: Critical system event detected - Severity: $severity</description>
+    <group>fortigate,system,critical,</group>
+  </rule>
+  
+  <!-- FortiGate Configuration Change -->
+  <rule id="800401" level="10">
+    <if_sid>800100</if_sid>
+    <field name="type">config|configuration</field>
+    <description>FortiGate Config: Configuration change detected by $user from $srcip</description>
+    <group>fortigate,config,change,</group>
+  </rule>
+  
+  <!-- FortiGate Interface Down -->
+  <rule id="800402" level="10">
+    <if_sid>800100</if_sid>
+    <field name="type">interface|system</field>
+    <field name="severity">critical|error|warning</field>
+    <field name="msg">down|fail|error</field>
+    <description>FortiGate Interface: Interface status change detected</description>
+    <group>fortigate,interface,availability,</group>
+  </rule>
+  
+  <!-- ==================== FortiGeo Attack Detection ==================== -->
+  
+  <!-- Port Scan from FortiGate -->
+  <rule id="800500" level="12">
+    <if_sid>800100</if_sid>
+    <field name="type">ips|anomaly</field>
+    <field name="action">scan|portscan</field>
+    <description>FortiGate Attack: Port scan detected from $srcip</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>fortigate,attack,scan,</group>
+  </rule>
+  
+  <!-- DDoS from FortiGate -->
+  <rule id="800501" level="14">
+    <if_sid>800100</if_sid>
+    <field name="type">ips|anomaly</field>
+    <field name="action">flood|ddos|syn_flood</field>
+    <description>FortiGate Attack: DDoS/Flood attack detected from $srcip</description>
+    <mitre>
+      <id>T1499</id>
+    </mitre>
+    <group>fortigate,attack,ddos,</group>
+  </rule>
+  
+  <!-- Brute Force from FortiGate -->
+  <rule id="800502" level="12">
+    <if_sid>800306</if_sid>
+    <frequency>5</frequency>
+    <timeframe>120</timeframe>
+    <description>FortiGate Attack: Multiple failed login attempts from $srcip (possible brute force)</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>fortigate,attack,brute_force,</group>
+  </rule>
+  
+  <!-- SQL Injection attempt -->
+  <rule id="800503" level="12">
+    <if_sid>800100</if_sid>
+    <field name="type">ips|waf|app-ctrl</field>
+    <field name="msg">sql.*inject|sqli</field>
+    <description>FortiGate Attack: SQL Injection attempt from $srcip</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>fortigate,attack,web,sql_injection,</group>
+  </rule>
+  
+  <!-- XSS attempt -->
+  <rule id="800504" level="12">
+    <if_sid>800100</if_sid>
+    <field name="type">ips|waf|app-ctrl</field>
+    <field name="msg">xss|cross.site</field>
+    <description>FortiGate Attack: XSS attempt from $srcip</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>fortigate,attack,web,xss,</group>
+  </rule>
+  
+  <!-- Suspicious Outbound Traffic -->
+  <rule id="800505" level="10">
+    <if_sid>800200</if_sid>
+    <field name="dstport">4444|5555|6666|7777|8888|9999|31337|12345|54321</field>
+    <description>FortiGate Traffic: Suspicious outbound connection to known malicious port $dstport from $srcip</description>
+    <group>fortigate,suspicious,</group>
+  </rule>
+  
+</group>

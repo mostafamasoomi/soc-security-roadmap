@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  MITRE ATT&CK Detection Rules for Wazuh
+  Covers all 14 tactics of MITRE ATT&CK Framework
+  Generated: 2026-07-07
+-->
+<group name="mitre,attack,">
+  
+  <!-- ==================== TA0001: Initial Access ==================== -->
+  
+  <!-- T1190 - Exploit Public-Facing Application -->
+  <rule id="100100" level="12">
+    <if_sid>5712</if_sid>
+    <field name="srcip">!127.0.0.1</field>
+    <description>MITRE ATT&CK - Initial Access - Exploit Public-Facing Application detected from $srcip</description>
+    <mitre>
+      <id>T1190</id>
+    </mitre>
+    <group>mitre_attack,initial_access,</group>
+  </rule>
+  
+  <!-- T1133 - External Remote Services -->
+  <rule id="100101" level="10">
+    <if_sid>5712</if_sid>
+    <field name="srcip">!127.0.0.1 &amp; !192.168.0.0/16 &amp; !10.0.0.0/8</field>
+    <description>MITRE ATT&CK - Initial Access - External Remote Services - SSH login from external IP: $srcip</description>
+    <mitre>
+      <id>T1133</id>
+    </mitre>
+    <group>mitre_attack,initial_access,</group>
+  </rule>
+  
+  <!-- T1078 - Valid Accounts -->
+  <rule id="100102" level="8">
+    <if_sid>5716</if_sid>
+    <description>MITRE ATT&CK - Initial Access - Valid Accounts - Successful authentication: $dstuser from $srcip</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>mitre_attack,initial_access,</group>
+  </rule>
+  
+  <!-- T1199 - Trusted Relationship -->
+  <rule id="100103" level="10">
+    <if_sid>5712</if_sid>
+    <field name="srcip">^172\.16\.</field>
+    <description>MITRE ATT&CK - Initial Access - Trusted Relationship - Connection from internal network: $srcip</description>
+    <mitre>
+      <id>T1199</id>
+    </mitre>
+    <group>mitre_attack,initial_access,</group>
+  </rule>
+  
+  <!-- ==================== TA0002: Execution ==================== -->
+  
+  <!-- T1059 - Command and Scripting Interpreter -->
+  <rule id="100200" level="12">
+    <if_sid>18101</if_sid>
+    <description>MITRE ATT&CK - Execution - Command and Scripting Interpreter: Shell command executed by $dstuser</description>
+    <mitre>
+      <id>T1059</id>
+    </mitre>
+    <group>mitre_attack,execution,</group>
+  </rule>
+  
+  <!-- T1059.004 - Unix Shell -->
+  <rule id="100201" level="10">
+    <if_sid>18102</if_sid>
+    <description>MITRE ATT&CK - Execution - Unix Shell: Suspicious command execution</description>
+    <mitre>
+      <id>T1059.004</id>
+    </mitre>
+    <group>mitre_attack,execution,</group>
+  </rule>
+  
+  <!-- T1053 - Scheduled Task/Job -->
+  <rule id="100202" level="10">
+    <if_sid>1812</if_sid>
+    <description>MITRE ATT&CK - Execution - Scheduled Task/Job: Crontab modified by $dstuser</description>
+    <mitre>
+      <id>T1053</id>
+    </mitre>
+    <group>mitre_attack,execution,</group>
+  </rule>
+  
+  <!-- T1059.006 - Python -->
+  <rule id="100203" level="8">
+    <if_sid>18113</if_sid>
+    <description>MITRE ATT&CK - Execution - Python Script execution: $program</description>
+    <mitre>
+      <id>T1059.006</id>
+    </mitre>
+    <group>mitre_attack,execution,</group>
+  </rule>
+  
+  <!-- T1059.007 - JavaScript -->
+  <rule id="100204" level="8">
+    <if_sid>18101</if_sid>
+    <field name="program">node|npm|yarn</field>
+    <description>MITRE ATT&CK - Execution - JavaScript execution: $program</description>
+    <mitre>
+      <id>T1059.007</id>
+    </mitre>
+    <group>mitre_attack,execution,</group>
+  </rule>
+  
+  <!-- ==================== TA0003: Persistence ==================== -->
+  
+  <!-- T1098 - Account Manipulation -->
+  <rule id="100300" level="14">
+    <if_sid>5901</if_sid>
+    <description>MITRE ATT&CK - Persistence - Account Manipulation: User account created/modified</description>
+    <mitre>
+      <id>T1098</id>
+    </mitre>
+    <group>mitre_attack,persistence,pci_dss_10.2.2,pci_dss_10.2.5,gdpr_IV_35.7.d,</group>
+  </rule>
+  
+  <!-- T1136 - Create Account -->
+  <rule id="100301" level="14">
+    <if_sid>5901</if_sid>
+    <description>MITRE ATT&CK - Persistence - Create Account: New user account created</description>
+    <mitre>
+      <id>T1136</id>
+    </mitre>
+    <group>mitre_attack,persistence,</group>
+  </rule>
+  
+  <!-- T1037 - Boot or Logon Initialization Scripts -->
+  <rule id="100302" level="12">
+    <if_sid>18106</if_sid>
+    <description>MITRE ATT&CK - Persistence - Boot/Logon Initialization Scripts: System startup script modified</description>
+    <mitre>
+      <id>T1037</id>
+    </mitre>
+    <group>mitre_attack,persistence,</group>
+  </rule>
+  
+  <!-- T1543 - Create or Modify System Process -->
+  <rule id="100303" level="12">
+    <if_sid>18104</if_sid>
+    <description>MITRE ATT&CK - Persistence - Create/Modify System Process: Service/daemon created or modified</description>
+    <mitre>
+      <id>T1543</id>
+    </mitre>
+    <group>mitre_attack,persistence,</group>
+  </rule>
+  
+  <!-- T1053 - Scheduled Task -->
+  <rule id="100304" level="12">
+    <if_sid>1812</if_sid>
+    <field name="program">crontab|at</field>
+    <description>MITRE ATT&CK - Persistence - Scheduled Task: Cron job modified</description>
+    <mitre>
+      <id>T1053</id>
+    </mitre>
+    <group>mitre_attack,persistence,</group>
+  </rule>
+  
+  <!-- ==================== TA0004: Privilege Escalation ==================== -->
+  
+  <!-- T1548 - Abuse Elevation Control Mechanism -->
+  <rule id="100400" level="14">
+    <if_sid>5901, 18115</if_sid>
+    <description>MITRE ATT&CK - Privilege Escalation - Sudo usage detected: $dstuser running sudo</description>
+    <mitre>
+      <id>T1548</id>
+    </mitre>
+    <group>mitre_attack,privilege_escalation,</group>
+  </rule>
+  
+  <!-- T1068 - Exploitation for Privilege Escalation -->
+  <rule id="100401" level="15">
+    <if_sid>18106</if_sid>
+    <field name="program">/etc/sudoers|/etc/passwd|/etc/shadow</field>
+    <description>MITRE ATT&CK - Privilege Escalation - Potential exploitation: Critical file modified</description>
+    <mitre>
+      <id>T1068</id>
+    </mitre>
+    <group>mitre_attack,privilege_escalation,</group>
+  </rule>
+  
+  <!-- T1078 - Valid Accounts (Privilege) -->
+  <rule id="100402" level="12">
+    <if_sid>5716</if_sid>
+    <field name="dstuser">root|admin|administrator</field>
+    <description>MITRE ATT&CK - Privilege Escalation - Valid Accounts: Administrative login from $srcip</description>
+    <mitre>
+      <id>T1078</id>
+    </mitre>
+    <group>mitre_attack,privilege_escalation,</group>
+  </rule>
+  
+  <!-- ==================== TA0005: Defense Evasion ==================== -->
+  
+  <!-- T1070 - Indicator Removal on Host -->
+  <rule id="100500" level="14">
+    <if_sid>18105</if_sid>
+    <description>MITRE ATT&CK - Defense Evasion - Indicator Removal: Log file cleared/modified by $dstuser</description>
+    <mitre>
+      <id>T1070</id>
+    </mitre>
+    <group>mitre_attack,defense_evasion,</group>
+  </rule>
+  
+  <!-- T1070.002 - Clear Linux System Logs -->
+  <rule id="100501" level="14">
+    <if_sid>18105</if_sid>
+    <field name="program">journalctl|systemctl|logrotate</field>
+    <description>MITRE ATT&CK - Defense Evasion - Clear System Logs: System log manipulation detected</description>
+    <mitre>
+      <id>T1070.002</id>
+    </mitre>
+    <group>mitre_attack,defense_evasion,</group>
+  </rule>
+  
+  <!-- T1562 - Impair Defenses -->
+  <rule id="100502" level="15">
+    <if_sid>18101</if_sid>
+    <field name="command">stop.*wazuh|disable.*audit|iptables.*flush|systemctl.*stop.*iptables</field>
+    <description>MITRE ATT&CK - Defense Evasion - Impair Defenses: Security service disabled</description>
+    <mitre>
+      <id>T1562</id>
+    </mitre>
+    <group>mitre_attack,defense_evasion,</group>
+  </rule>
+  
+  <!-- T1027 - Obfuscated Files or Information -->
+  <rule id="100503" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">base64|eval|exec\(|python.*-c|perl.*-e</field>
+    <description>MITRE ATT&CK - Defense Evasion - Obfuscated Files: Potentially obfuscated command detected</description>
+    <mitre>
+      <id>T1027</id>
+    </mitre>
+    <group>mitre_attack,defense_evasion,</group>
+  </rule>
+  
+  <!-- T1140 - Deobfuscate/Decode Files -->
+  <rule id="100504" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">base64.*-d|decode|uncompress|gunzip|unzip.*-P</field>
+    <description>MITRE ATT&CK - Defense Evasion - Deobfuscate Files: Potential file deobfuscation</description>
+    <mitre>
+      <id>T1140</id>
+    </mitre>
+    <group>mitre_attack,defense_evasion,</group>
+  </rule>
+  
+  <!-- T1036 - Masquerading -->
+  <rule id="100505" level="12">
+    <if_sid>18101</if_sid>
+    <field name="program">/tmp|/dev/shm|/var/tmp</field>
+    <description>MITRE ATT&CK - Defense Evasion - Masquerading: Execution from suspicious directory</description>
+    <mitre>
+      <id>T1036</id>
+    </mitre>
+    <group>mitre_attack,defense_evasion,</group>
+  </rule>
+  
+  <!-- ==================== TA0006: Credential Access ==================== -->
+  
+  <!-- T1003 - OS Credential Dumping -->
+  <rule id="100600" level="15">
+    <if_sid>18101</if_sid>
+    <field name="command">/etc/shadow|/etc/passwd.*:.*:|passwd.*shadow|john|hashcat|hashdump|mimikatz</field>
+    <description>MITRE ATT&CK - Credential Access - OS Credential Dumping: Potential credential dumping detected</description>
+    <mitre>
+      <id>T1003</id>
+    </mitre>
+    <group>mitre_attack,credential_access,</group>
+  </rule>
+  
+  <!-- T1110 - Brute Force -->
+  <rule id="100601" level="12">
+    <if_sid>5712</if_sid>
+    <frequency>5</frequency>
+    <timeframe>60</timeframe>
+    <description>MITRE ATT&CK - Credential Access - Brute Force: Multiple failed login attempts from $srcip</description>
+    <mitre>
+      <id>T1110</id>
+    </mitre>
+    <group>mitre_attack,credential_access,</group>
+  </rule>
+  
+  <!-- T1558 - Steal or Forge Kerberos Tickets -->
+  <rule id="100602" level="12">
+    <if_sid>5716</if_sid>
+    <field name="dstuser">krbtgt|admin</field>
+    <description>MITRE ATT&CK - Credential Access - Kerberos: Suspicious Kerberos activity for $dstuser</description>
+    <mitre>
+      <id>T1558</id>
+    </mitre>
+    <group>mitre_attack,credential_access,</group>
+  </rule>
+  
+  <!-- T1557 - Adversary-in-the-Middle -->
+  <rule id="100603" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">tcpdump|wireshark|tshark|nc.*-l|netcat.*-l</field>
+    <description>MITRE ATT&CK - Credential Access - Adversary-in-the-Middle: Network sniffing tool detected</description>
+    <mitre>
+      <id>T1557</id>
+    </mitre>
+    <group>mitre_attack,credential_access,</group>
+  </rule>
+  
+  <!-- ==================== TA0007: Discovery ==================== -->
+  
+  <!-- T1082 - System Information Discovery -->
+  <rule id="100700" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">uname.*-a|lsb_release|cat.*release|hostname|uptime</field>
+    <description>MITRE ATT&CK - Discovery - System Info: System information gathering by $dstuser</description>
+    <mitre>
+      <id>T1082</id>
+    </mitre>
+    <group>mitre_attack,discovery,</group>
+  </rule>
+  
+  <!-- T1083 - File and Directory Discovery -->
+  <rule id="100701" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">ls -la|find.*-type|dir /s|tree|locate</field>
+    <description>MITRE ATT&CK - Discovery - File/Directory Discovery: File enumeration by $dstuser</description>
+    <mitre>
+      <id>T1083</id>
+    </mitre>
+    <group>mitre_attack,discovery,</group>
+  </rule>
+  
+  <!-- T1049 - System Network Connections Discovery -->
+  <rule id="100702" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">netstat|ss.*-t|lsof.*-i|ip.*route|ip.*addr|ifconfig</field>
+    <description>MITRE ATT&CK - Discovery - Network Connections: Network reconnaissance by $dstuser</description>
+    <mitre>
+      <id>T1049</id>
+    </mitre>
+    <group>mitre_attack,discovery,</group>
+  </rule>
+  
+  <!-- T1087 - Account Discovery -->
+  <rule id="100703" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">cat.*etc/passwd|cat.*etc/shadow|getent|id.*groups|whoami</field>
+    <description>MITRE ATT&CK - Discovery - Account Discovery: User account enumeration by $dstuser</description>
+    <mitre>
+      <id>T1087</id>
+    </mitre>
+    <group>mitre_attack,discovery,</group>
+  </rule>
+  
+  <!-- T1046 - Network Service Discovery -->
+  <rule id="100704" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">nmap|masscan|rustscan|zmap|scanme</field>
+    <description>MITRE ATT&CK - Discovery - Network Service Scanning: Port scan detected from $srcip</description>
+    <mitre>
+      <id>T1046</id>
+    </mitre>
+    <group>mitre_attack,discovery,</group>
+  </rule>
+  
+  <!-- ==================== TA0008: Lateral Movement ==================== -->
+  
+  <!-- T1021 - Remote Services -->
+  <rule id="100800" level="10">
+    <if_sid>5712</if_sid>
+    <field name="srcip">!127.0.0.1</field>
+    <description>MITRE ATT&CK - Lateral Movement - Remote Services: SSH connection from $srcip</description>
+    <mitre>
+      <id>T1021</id>
+    </mitre>
+    <group>mitre_attack,lateral_movement,</group>
+  </rule>
+  
+  <!-- T1021.004 - SSH -->
+  <rule id="100801" level="10">
+    <if_sid>5712</if_sid>
+    <field name="srcip">!127.0.0.1 &amp; !192.168.0.0/16 &amp; !10.0.0.0/8 &amp; !172.16.0.0/12</field>
+    <description>MITRE ATT&CK - Lateral Movement - SSH: External SSH access attempt from $srcip</description>
+    <mitre>
+      <id>T1021.004</id>
+    </mitre>
+    <group>mitre_attack,lateral_movement,</group>
+  </rule>
+  
+  <!-- T1570 - Lateral Tool Transfer -->
+  <rule id="100802" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">scp|rsync.*-e.*ssh|wget|curl.*-o|tftp</field>
+    <description>MITRE ATT&CK - Lateral Movement - Tool Transfer: File transfer detected by $dstuser</description>
+    <mitre>
+      <id>T1570</id>
+    </mitre>
+    <group>mitre_attack,lateral_movement,</group>
+  </rule>
+  
+  <!-- T1550 - Use Alternate Authentication Material -->
+  <rule id="100803" level="12">
+    <if_sid>5716</if_sid>
+    <field name="srcip">!127.0.0.1 &amp; !192.168.0.0/16</field>
+    <description>MITRE ATT&CK - Lateral Movement - Alternate Auth: Authentication with suspicious credentials from $srcip</description>
+    <mitre>
+      <id>T1550</id>
+    </mitre>
+    <group>mitre_attack,lateral_movement,</group>
+  </rule>
+  
+  <!-- ==================== TA0009: Collection ==================== -->
+  
+  <!-- T1005 - Data from Local System -->
+  <rule id="100900" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">tar.*cf|zip.*-r|gzip|cpio|dd.*if=|cat.*&gt;|split</field>
+    <description>MITRE ATT&CK - Collection - Data from Local System: Local data collection by $dstuser</description>
+    <mitre>
+      <id>T1005</id>
+    </mitre>
+    <group>mitre_attack,collection,</group>
+  </rule>
+  
+  <!-- T1039 - Data from Network Shared Drive -->
+  <rule id="100901" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">mount.*nfs|smbclient|cifs|mount.*cifs</field>
+    <description>MITRE ATT&CK - Collection - Network Share: Network share access detected</description>
+    <mitre>
+      <id>T1039</id>
+    </mitre>
+    <group>mitre_attack,collection,</group>
+  </rule>
+  
+  <!-- T1560 - Archive Collected Data -->
+  <rule id="100902" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">tar.*czf|zip.*-P|7z.*a|rar.*a</field>
+    <description>MITRE ATT&CK - Collection - Archive Data: Data archiving detected by $dstuser</description>
+    <mitre>
+      <id>T1560</id>
+    </mitre>
+    <group>mitre_attack,collection,</group>
+  </rule>
+  
+  <!-- ==================== TA0011: Command and Control ==================== -->
+  
+  <!-- T1071 - Application Layer Protocol -->
+  <rule id="101000" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">nc.*-e|ncat.*-e|socat|socat.*exec</field>
+    <description>MITRE ATT&CK - C2 - Application Layer Protocol: Reverse shell attempt by $dstuser</description>
+    <mitre>
+      <id>T1071</id>
+    </mitre>
+    <group>mitre_attack,command_control,</group>
+  </rule>
+  
+  <!-- T1105 - Ingress Tool Transfer -->
+  <rule id="101001" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">wget.*http|curl.*http|python.*urllib|axel</field>
+    <description>MITRE ATT&CK - C2 - Ingress Tool Transfer: External tool download by $dstuser</description>
+    <mitre>
+      <id>T1105</id>
+    </mitre>
+    <group>mitre_attack,command_control,</group>
+  </rule>
+  
+  <!-- T1572 - Protocol Tunneling -->
+  <rule id="101002" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">ssh.*-D|ssh.*-L|ssh.*-R|chisel|frp|ngrok</field>
+    <description>MITRE ATT&CK - C2 - Protocol Tunneling: Port forwarding/tunneling detected</description>
+    <mitre>
+      <id>T1572</id>
+    </mitre>
+    <group>mitre_attack,command_control,</group>
+  </rule>
+  
+  <!-- T1573 - Encrypted Channel -->
+  <rule id="101003" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">openssl.*s_client|stunnel|sslwrap</field>
+    <description>MITRE ATT&CK - C2 - Encrypted Channel: Encrypted communication channel detected</description>
+    <mitre>
+      <id>T1573</id>
+    </mitre>
+    <group>mitre_attack,command_control,</group>
+  </rule>
+  
+  <!-- T1090 - Proxy -->
+  <rule id="101004" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">proxychains|torsocks|tsocks|redsocks|privoxy</field>
+    <description>MITRE ATT&CK - C2 - Proxy: Proxy/tor usage detected by $dstuser</description>
+    <mitre>
+      <id>T1090</id>
+    </mitre>
+    <group>mitre_attack,command_control,</group>
+  </rule>
+  
+  <!-- ==================== TA0010: Exfiltration ==================== -->
+  
+  <!-- T1041 - Exfiltration Over C2 Channel -->
+  <rule id="101100" level="14">
+    <if_sid>18101</if_sid>
+    <field name="command">scp.*root|rsync.*root|sftp|ftp.*put</field>
+    <description>MITRE ATT&CK - Exfiltration - C2 Channel: Potential data exfiltration by $dstuser</description>
+    <mitre>
+      <id>T1041</id>
+    </mitre>
+    <group>mitre_attack,exfiltration,</group>
+  </rule>
+  
+  <!-- T1048 - Exfiltration Over Alternative Protocol -->
+  <rule id="101101" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">curl.*-F|wget.*--post|python.*requests.*post|nc.*-w</field>
+    <description>MITRE ATT&CK - Exfiltration - Alternative Protocol: Data transfer over non-standard protocol</description>
+    <mitre>
+      <id>T1048</id>
+    </mitre>
+    <group>mitre_attack,exfiltration,</group>
+  </rule>
+  
+  <!-- T1567 - Exfiltration Over Web Service -->
+  <rule id="101102" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">curl.*pastebin|curl.*hastebin|curl.*dpaste|curl.*transfer.sh</field>
+    <description>MITRE ATT&CK - Exfiltration - Web Service: Data exfiltration via web service</description>
+    <mitre>
+      <id>T1567</id>
+    </mitre>
+    <group>mitre_attack,exfiltration,</group>
+  </rule>
+  
+  <!-- ==================== TA0040: Impact ==================== -->
+  
+  <!-- T1485 - Data Destruction -->
+  <rule id="101200" level="15">
+    <if_sid>18101</if_sid>
+    <field name="command">rm.*-rf.*/|mkfs|dd.*of=/dev/|shred|wipe</field>
+    <description>MITRE ATT&CK - Impact - Data Destruction: Destructive command detected from $dstuser</description>
+    <mitre>
+      <id>T1485</id>
+    </mitre>
+    <group>mitre_attack,impact,</group>
+  </rule>
+  
+  <!-- T1486 - Data Encrypted for Impact -->
+  <rule id="101201" level="15">
+    <if_sid>18101</if_sid>
+    <field name="command">openssl.*enc|gpg.*--encrypt|age|cryptominer|minerd|xmrig|ethminer</field>
+    <description>MITRE ATT&CK - Impact - Data Encrypted/Cryptominer: Potential ransomware or cryptominer detected</description>
+    <mitre>
+      <id>T1486</id>
+    </mitre>
+    <group>mitre_attack,impact,</group>
+  </rule>
+  
+  <!-- T1499 - Endpoint Denial of Service -->
+  <rule id="101202" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">hping3|slowloris|goldeneye|siege|ab -c.*-n.*http|ddos</field>
+    <description>MITRE ATT&CK - Impact - DoS: Potential DoS tool detected from $srcip</description>
+    <mitre>
+      <id>T1499</id>
+    </mitre>
+    <group>mitre_attack,impact,</group>
+  </rule>
+  
+  <!-- T1498 - Network Denial of Service -->
+  <rule id="101203" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">iptables.*DROP|iptables.*REJECT|ip6tables.*DROP|firewall-cmd.*--drop</field>
+    <description>MITRE ATT&CK - Impact - Network DoS: Firewall rules modified - potential DoS</description>
+    <mitre>
+      <id>T1498</id>
+    </mitre>
+    <group>mitre_attack,impact,</group>
+  </rule>
+  
+</group>

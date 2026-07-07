@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Compliance Rules for Wazuh
+  PCI-DSS, GDPR, HIPAA, NIST 800-53, SOC2
+  Generated: 2026-07-07
+-->
+<group name="compliance,pci,gdpr,hipaa,nist,soc2,">
+  
+  <!-- ==================== PCI-DSS 3.2.1 ==================== -->
+  
+  <!-- PCI-DSS Requirement 1: Install and maintain a firewall configuration -->
+  <rule id="120100" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">iptables.*-A|iptables.*-D|nftables|firewall-cmd</field>
+    <description>PCI-DSS 1.1: Firewall rule modified by $dstuser</description>
+    <group>pci_dss_1,compliance,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 2: Change vendor-supplied defaults -->
+  <rule id="120101" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">passwd|chpasswd|usermod.*password|useradd|userdel</field>
+    <description>PCI-DSS 2.1: Default password change detected for $dstuser</description>
+    <group>pci_dss_2,compliance,authentication,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 3: Protect stored cardholder data -->
+  <rule id="120102" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">cat.*shadow|openssl.*rsa|gpg.*--decrypt.*card|ccnum</field>
+    <description>PCI-DSS 3.4: Potential access to sensitive cardholder data</description>
+    <group>pci_dss_3,compliance,sensitive_data,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 4: Encrypt transmission of cardholder data -->
+  <rule id="120103" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">telnet|ftp.*-n|nc.*-l</field>
+    <description>PCI-DSS 4.1: Unencrypted transmission protocol used - $program</description>
+    <group>pci_dss_4,compliance,encryption,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 5: Use and regularly update anti-virus -->
+  <rule id="120104" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">clamscan|freshclam|clamd|chkrootkit|rkhunter</field>
+    <description>PCI-DSS 5.1: Anti-malware tool execution detected</description>
+    <group>pci_dss_5,compliance,antivirus,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 6: Develop and maintain secure systems -->
+  <rule id="120105" level="8">
+    <if_sid>2902</if_sid>
+    <description>PCI-DSS 6.2: Security-relevant software update: $program</description>
+    <group>pci_dss_6,compliance,patches,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 7: Restrict access to cardholder data -->
+  <rule id="120106" level="10">
+    <if_sid>5901</if_sid>
+    <description>PCI-DSS 7.1: Access control change: User account modified for $dstuser</description>
+    <group>pci_dss_7,compliance,access_control,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 8: Assign unique ID to each person -->
+  <rule id="120107" level="10">
+    <if_sid>5716</if_sid>
+    <description>PCI-DSS 8.1: Unique identification: Authentication event for $dstuser from $srcip</description>
+    <group>pci_dss_8,compliance,authentication,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 8.2.1: Password complexity -->
+  <rule id="120108" level="12">
+    <if_sid>5716</if_sid>
+    <field name="dstuser">root|admin|administrator|default</field>
+    <description>PCI-DSS 8.2.1: Default/generic account login: $dstuser - must use unique IDs</description>
+    <group>pci_dss_8,compliance,default_account,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 8.2.4: Password changes every 90 days -->
+  <rule id="120109" level="8">
+    <if_sid>5901</if_sid>
+    <field name="dstuser">root|admin</field>
+    <description>PCI-DSS 8.2.4: Administrative password change for $dstuser</description>
+    <group>pci_dss_8,compliance,password_rotation,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 9: Restrict physical access -->
+  <rule id="120110" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">systemctl.*stop|systemctl.*disable|shutdown|reboot|init</field>
+    <description>PCI-DSS 9.1: System shutdown/restart detected from $dstuser</description>
+    <group>pci_dss_9,compliance,physical,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 10: Track and monitor all access -->
+  <rule id="120111" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/var/log/auth.log|/var/log/syslog|/var/log/messages|/var/log/secure</field>
+    <description>PCI-DSS 10.2: Audit log modification detected - $file</description>
+    <group>pci_dss_10,compliance,audit_logs,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 10.2.2: All actions by root -->
+  <rule id="120112" level="12">
+    <if_sid>5716</if_sid>
+    <field name="dstuser">root</field>
+    <description>PCI-DSS 10.2.2: Root login detected from $srcip - requires audit</description>
+    <group>pci_dss_10,compliance,root_access,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 10.2.5: All admin actions -->
+  <rule id="120113" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">sudo|su.*-|visudo</field>
+    <description>PCI-DSS 10.2.5: Administrative action detected: $dstuser</description>
+    <group>pci_dss_10,compliance,admin_action,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 11: Regularly test security systems -->
+  <rule id="120114" level="5">
+    <if_sid>18101</if_sid>
+    <field name="command">nmap|nikto|nessus|openvas|sqlmap</field>
+    <description>PCI-DSS 11.1: Security testing tool detected: $program</description>
+    <group>pci_dss_11,compliance,testing,</group>
+  </rule>
+  
+  <!-- PCI-DSS Requirement 12: Maintain security policy -->
+  <rule id="120115" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">crontab.*-e|at.*now|systemd-run</field>
+    <description>PCI-DSS 12.1: Scheduled task creation detected by $dstuser</description>
+    <group>pci_dss_12,compliance,policy,</group>
+  </rule>
+  
+  <!-- ==================== GDPR ==================== -->
+  
+  <!-- GDPR Article 5: Processing of personal data -->
+  <rule id="120200" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">mysql.*SELECT|psql.*SELECT|mongo.*find|curl.*api.*user</field>
+    <description>GDPR Art.5: Potential personal data access detected</description>
+    <group>gdpr_IV,compliance,data_protection,</group>
+  </rule>
+  
+  <!-- GDPR Article 32: Security of processing -->
+  <rule id="120201" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">openssl.*enc.*-d|gpg.*--decrypt</field>
+    <description>GDPR Art.32: Data decryption detected - verify authorization</description>
+    <group>gdpr_IV,compliance,encryption,</group>
+  </rule>
+  
+  <!-- GDPR Article 33: Breach notification -->
+  <rule id="120202" level="15">
+    <if_sid>18101</if_sid>
+    <field name="command">rm.*-rf.*/var/log|truncate.*-s.*0.*log|>.*log</field>
+    <description>GDPR Art.33: Potential log tampering detected - possible breach cover-up</description>
+    <group>gdpr_IV,compliance,breach,</group>
+  </rule>
+  
+  <!-- GDPR Article 35: Data Protection Impact Assessment -->
+  <rule id="120203" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">scp.*root|rsync.*root|sftp|tar.*cf.*etc|zip.*-r.*/home</field>
+    <description>GDPR Art.35: Bulk data transfer detected - may require DPIA</description>
+    <group>gdpr_IV,compliance,data_transfer,</group>
+  </rule>
+  
+  <!-- ==================== HIPAA ==================== -->
+  
+  <!-- HIPAA Section 164.312(a)(1): Access Control -->
+  <rule id="120300" level="10">
+    <if_sid>5716</if_sid>
+    <field name="srcip">!127.0.0.1</field>
+    <description>HIPAA 164.312(a)(1): System access from $srcip for user $dstuser</description>
+    <group>hipaa,compliance,access_control,</group>
+  </rule>
+  
+  <!-- HIPAA Section 164.312(a)(2)(iv): Encryption -->
+  <rule id="120301" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">telnet|ftp|nc.*-l|netcat.*-l</field>
+    <description>HIPAA 164.312(a)(2)(4): Unencrypted protocol used: $program</description>
+    <group>hipaa,compliance,encryption,</group>
+  </rule>
+  
+  <!-- HIPAA Section 164.312(b): Audit Controls -->
+  <rule id="120302" level="12">
+    <if_sid>550</if_sid>
+    <field name="file">/var/log|audit.log</field>
+    <description>HIPAA 164.312(b): Audit log modification detected</description>
+    <group>hipaa,compliance,audit,</group>
+  </rule>
+  
+  <!-- HIPAA Section 164.312(c)(1): Integrity -->
+  <rule id="120303" level="12">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/passwd|/etc/shadow|/etc/group|/etc/ssh/sshd_config</field>
+    <description>HIPAA 164.312(c)(1): Critical system file integrity change</description>
+    <group>hipaa,compliance,integrity,</group>
+  </rule>
+  
+  <!-- ==================== NIST 800-53 ==================== -->
+  
+  <!-- NIST AC-2: Account Management -->
+  <rule id="120400" level="10">
+    <if_sid>5901</if_sid>
+    <description>NIST AC-2: Account management action: $dstuser account modified</description>
+    <group>nist,compliance,account_management,</group>
+  </rule>
+  
+  <!-- NIST AC-6: Least Privilege -->
+  <rule id="120401" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">sudo|su.*root|chmod.*777|chmod.*u\+s|chmod.*4755|chown.*root</field>
+    <description>NIST AC-6: Privilege escalation attempt detected from $dstuser</description>
+    <group>nist,compliance,least_privilege,</group>
+  </rule>
+  
+  <!-- NIST AU-2: Audit Events -->
+  <rule id="120402" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">auditctl|ausearch|aureport|auditd</field>
+    <description>NIST AU-2: Audit system configuration change by $dstuser</description>
+    <group>nist,compliance,audit_events,</group>
+  </rule>
+  
+  <!-- NIST AU-3: Content of Audit Records -->
+  <rule id="120403" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/var/log/audit</field>
+    <description>NIST AU-3: Audit log file modification detected</description>
+    <group>nist,compliance,audit_content,</group>
+  </rule>
+  
+  <!-- NIST CM-2: Baseline Configuration -->
+  <rule id="120404" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">apt.*install|yum.*install|pip.*install|npm.*install|gem.*install</field>
+    <description>NIST CM-2: Software installation detected - verify baseline compliance</description>
+    <group>nist,compliance,baseline,</group>
+  </rule>
+  
+  <!-- NIST CM-6: Configuration Settings -->
+  <rule id="120405" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/sysctl.conf|/etc/security/limits.conf|/etc/pam.d|/etc/ssh/sshd_config</field>
+    <description>NIST CM-6: System configuration change detected</description>
+    <group>nist,compliance,configuration,</group>
+  </rule>
+  
+  <!-- NIST IR-4: Incident Handling -->
+  <rule id="120406" level="15">
+    <if_sid>18101</if_sid>
+    <field name="command">rm.*-rf|dd.*of=/dev/sda|mkfs|shred|wipefs</field>
+    <description>NIST IR-4: Potential destructive incident detected from $dstuser</description>
+    <group>nist,compliance,incident_handling,</group>
+  </rule>
+  
+  <!-- NIST SC-7: Boundary Protection -->
+  <rule id="120407" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">iptables.*-F|iptables.*-X|nft.*flush</field>
+    <description>NIST SC-7: Firewall rules flushed - boundary protection compromised</description>
+    <group>nist,compliance,boundary_protection,</group>
+  </rule>
+  
+  <!-- NIST SI-4: System Monitoring -->
+  <rule id="120408" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">systemctl.*stop.*auditd|systemctl.*stop.*wazuh|systemctl.*disable.*rsyslog</field>
+    <description>NIST SI-4: Security monitoring tool disabled - SIEM blind spot</description>
+    <group>nist,compliance,monitoring,</group>
+  </rule>
+  
+  <!-- ==================== SOC2 / TSC ==================== -->
+  
+  <!-- SOC2 CC6.1: Logical Access -->
+  <rule id="120500" level="10">
+    <if_sid>5716</if_sid>
+    <description>SOC2 CC6.1: Logical access event: $dstuser from $srcip</description>
+    <group>soc2,compliance,logical_access,</group>
+  </rule>
+  
+  <!-- SOC2 CC6.6: System Boundaries -->
+  <rule id="120501" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">ssh.*-L|ssh.*-R|ssh.*-D|ngrok|localtunnel</field>
+    <description>SOC2 CC6.6: Potential system boundary bypass: tunnel detected</description>
+    <group>soc2,compliance,boundary,</group>
+  </rule>
+  
+  <!-- SOC2 CC7.2: System Monitoring -->
+  <rule id="120502" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">systemctl.*status.*wazuh|/var/ossec/bin/ossec-control</field>
+    <description>SOC2 CC7.2: Security monitoring system status check</description>
+    <group>soc2,compliance,monitoring,</group>
+  </rule>
+  
+  <!-- SOC2 CC8.1: Change Management -->
+  <rule id="120503" level="8">
+    <if_sid>18104</if_sid>
+    <description>SOC2 CC8.1: Service configuration change: $program</description>
+    <group>soc2,compliance,change_management,</group>
+  </rule>
+  
+  <!-- SOC2 A1.2: Availability -->
+  <rule id="120504" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">shutdown|reboot|halt|poweroff|init.*0|init.*6</field>
+    <description>SOC2 A1.2: System availability impact: shutdown/reboot from $dstuser</description>
+    <group>soc2,compliance,availability,</group>
+  </rule>
+  
+</group>

@@ -1,0 +1,370 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  CIS Benchmark Detection Rules for Wazuh
+  Monitors compliance with CIS benchmarks for Linux
+  Generated: 2026-07-07
+-->
+<group name="cis,hardening,compliance,">
+  
+  <!-- ==================== CIS 1: Initial Setup ==================== -->
+  
+  <!-- 1.1 File System Configuration -->
+  <rule id="110100" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/fstab</field>
+    <description>CIS 1.1: File system configuration change detected in $file</description>
+    <group>cis,filesystem,</group>
+  </rule>
+  
+  <!-- 1.2 Software Updates -->
+  <rule id="110101" level="5">
+    <if_sid>2902</if_sid>
+    <description>CIS 1.2: Software package installed/updated: $program</description>
+    <group>cis,software_updates,</group>
+  </rule>
+  
+  <!-- 1.3 Filesystem Integrity Checking -->
+  <rule id="110102" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/aide|/etc/tripwire</field>
+    <description>CIS 1.3: Filesystem integrity tool configuration changed</description>
+    <group>cis,aide,</group>
+  </rule>
+  
+  <!-- 1.4 Secure Boot Settings -->
+  <rule id="110103" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/boot/grub/grub.cfg|/boot/grub2/grub.cfg</field>
+    <description>CIS 1.4: Boot loader configuration changed - potential security risk</description>
+    <group>cis,boot,grub,</group>
+  </rule>
+  
+  <!-- 1.5 Additional Process Hardening -->
+  <rule id="110104" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/sysctl.conf|/etc/sysctl.d</field>
+    <description>CIS 1.5: Kernel parameter changed - $file</description>
+    <group>cis,kernel,sysctl,</group>
+  </rule>
+  
+  <!-- ==================== CIS 2: Services ==================== -->
+  
+  <!-- 2.1 Time Synchronization -->
+  <rule id="110200" level="8">
+    <if_sid>18104</if_sid>
+    <field name="program">chronyd|ntp|systemd-timesyncd</field>
+    <description>CIS 2.1: Time synchronization service modified: $program</description>
+    <group>cis,time_sync,ntp,</group>
+  </rule>
+  
+  <!-- 2.2 Special Purpose Services -->
+  <rule id="110201" level="10">
+    <if_sid>18104</if_sid>
+    <field name="program">avahi-daemon|cups|dhcp|slapd|named|vsftpd|httpd|dovecot|smb|squid|snmp|rsyncd|ypserv|rpcbind|gssproxy</field>
+    <description>CIS 2.2: Unnecessary service detected: $program</description>
+    <group>cis,services,unnecessary,</group>
+  </rule>
+  
+  <!-- 2.3 Service Configuration -->
+  <rule id="110202" level="8">
+    <if_sid>18104</if_sid>
+    <field name="program">xinetd</field>
+    <description>CIS 2.3: Legacy service detected: $program</description>
+    <group>cis,services,legacy,</group>
+  </rule>
+  
+  <!-- ==================== CIS 3: Network Configuration ==================== -->
+  
+  <!-- 3.1 Network Parameters (Host Only) -->
+  <rule id="110300" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/sysctl.conf|/etc/sysctl.d</field>
+    <description>CIS 3.1: Network parameter changed - potential security impact</description>
+    <group>cis,network,sysctl,</group>
+  </rule>
+  
+  <!-- 3.2 Network Parameters (Host and Router) -->
+  <rule id="110301" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">sysctl.*ip_forward|sysctl.*icmp_redirects</field>
+    <description>CIS 3.2: IP forwarding or ICMP redirects modified</description>
+    <group>cis,network,forwarding,</group>
+  </rule>
+  
+  <!-- 3.3 Uncommon Network Protocols -->
+  <rule id="110302" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">modprobe.*dccp|modprobe.*sctp|modprobe.*rds|modprobe.*tipc</field>
+    <description>CIS 3.3: Uncommon network protocol module loaded</description>
+    <group>cis,network,protocol,</group>
+  </rule>
+  
+  <!-- 3.4 Firewall Configuration -->
+  <rule id="110303" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">iptables|nftables|ufw|firewall-cmd</field>
+    <description>CIS 3.4: Firewall rule modified by $dstuser</description>
+    <group>cis,firewall,</group>
+  </rule>
+  
+  <!-- 3.5 Wireless Networking -->
+  <rule id="110304" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">iwconfig|iwlist|wpa_supplicant|nmcli.*wifi</field>
+    <description>CIS 3.5: Wireless networking configuration changed</description>
+    <group>cis,network,wireless,</group>
+  </rule>
+  
+  <!-- ==================== CIS 4: Logging and Auditing ==================== -->
+  
+  <!-- 4.1 Configure System Accounting -->
+  <rule id="110400" level="8">
+    <if_sid>18104</if_sid>
+    <field name="program">auditd|auditd.service</field>
+    <description>CIS 4.1: Audit daemon service modified: $program</description>
+    <group>cis,audit,</group>
+  </rule>
+  
+  <!-- 4.2 Configure Logging -->
+  <rule id="110401" level="8">
+    <if_sid>18104</if_sid>
+    <field name="program">rsyslog|syslog-ng|systemd-journald</field>
+    <description>CIS 4.2: Logging service modified: $program</description>
+    <group>cis,logging,rsyslog,</group>
+  </rule>
+  
+  <!-- 4.2 Log Permissions -->
+  <rule id="110402" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/var/log|/var/log/syslog|/var/log/messages</field>
+    <description>CIS 4.2: Log file permissions changed - potential security risk</description>
+    <group>cis,logging,permissions,</group>
+  </rule>
+  
+  <!-- ==================== CIS 5: Access, Authentication and Authorization ==================== -->
+  
+  <!-- 5.1 Configure cron -->
+  <rule id="110500" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/crontab|/etc/cron.hourly|/etc/cron.daily|/etc/cron.weekly|/etc/cron.monthly|/etc/cron.d</field>
+    <description>CIS 5.1: Cron configuration changed: $file</description>
+    <group>cis,cron,</group>
+  </rule>
+  
+  <!-- 5.2 SSH Server Configuration -->
+  <rule id="110501" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <description>CIS 5.2: SSH server configuration changed: $file</description>
+    <group>cis,ssh,</group>
+  </rule>
+  
+  <!-- 5.2.1 SSH Protocol -->
+  <rule id="110502" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>Protocol 1</match>
+    <description>CIS 5.2.1: SSH Protocol 1 enabled - INSECURE! Must use Protocol 2</description>
+    <group>cis,ssh,protocol,</group>
+  </rule>
+  
+  <!-- 5.2.2 SSH LogLevel -->
+  <rule id="110503" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>LogLevel VERBOSE|LogLevel INFO</match>
+    <description>CIS 5.2.2: SSH LogLevel set appropriately</description>
+    <group>cis,ssh,logging,</group>
+  </rule>
+  
+  <!-- 5.2.3 SSH X11Forwarding -->
+  <rule id="110504" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>X11Forwarding yes</match>
+    <description>CIS 5.2.3: SSH X11Forwarding enabled - potential security risk</description>
+    <group>cis,ssh,x11,</group>
+  </rule>
+  
+  <!-- 5.2.4 SSH MaxAuthTries -->
+  <rule id="110505" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>MaxAuthTries</match>
+    <description>CIS 5.2.4: SSH MaxAuthTries setting changed</description>
+    <group>cis,ssh,auth,</group>
+  </rule>
+  
+  <!-- 5.2.5 SSH PermitEmptyPasswords -->
+  <rule id="110506" level="15">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>PermitEmptyPasswords yes</match>
+    <description>CIS 5.2.5: SSH PermitEmptyPasswords enabled - CRITICAL SECURITY RISK!</description>
+    <group>cis,ssh,password,security_risk,</group>
+  </rule>
+  
+  <!-- 5.2.6 SSH PermitRootLogin -->
+  <rule id="110507" level="12">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>PermitRootLogin yes</match>
+    <description>CIS 5.2.6: SSH PermitRootLogin enabled - HIGH SECURITY RISK!</description>
+    <group>cis,ssh,root,security_risk,</group>
+  </rule>
+  
+  <!-- 5.2.7 SSH Protocol -->
+  <rule id="110508" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>Protocol 1</match>
+    <description>CIS 5.2.7: SSH Protocol 1 enabled - CRITICAL!</description>
+    <group>cis,ssh,protocol,security_risk,</group>
+  </rule>
+  
+  <!-- 5.2.8 SSH IgnoreRhosts -->
+  <rule id="110509" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>IgnoreRhosts no</match>
+    <description>CIS 5.2.8: SSH IgnoreRhosts disabled - potential security risk</description>
+    <group>cis,ssh,rhosts,</group>
+  </rule>
+  
+  <!-- 5.2.9 SSH HostbasedAuthentication -->
+  <rule id="110510" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>HostbasedAuthentication yes</match>
+    <description>CIS 5.2.9: SSH HostbasedAuthentication enabled - potential risk</description>
+    <group>cis,ssh,hostbased,</group>
+  </rule>
+  
+  <!-- 5.2.10 SSH PermitUserEnvironment -->
+  <rule id="110511" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>PermitUserEnvironment yes</match>
+    <description>CIS 5.2.10: SSH PermitUserEnvironment enabled - security risk</description>
+    <group>cis,ssh,environment,</group>
+  </rule>
+  
+  <!-- 5.2.11 SSH ClientAliveInterval -->
+  <rule id="110512" level="5">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>ClientAliveInterval</match>
+    <description>CIS 5.2.11: SSH ClientAliveInterval setting changed</description>
+    <group>cis,ssh,timeout,</group>
+  </rule>
+  
+  <!-- 5.2.12 SSH LoginGraceTime -->
+  <rule id="110513" level="5">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>LoginGraceTime</match>
+    <description>CIS 5.2.12: SSH LoginGraceTime setting changed</description>
+    <group>cis,ssh,timeout,</group>
+  </rule>
+  
+  <!-- 5.2.13 SSH MaxSessions -->
+  <rule id="110514" level="5">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/ssh/sshd_config</field>
+    <match>MaxSessions</match>
+    <description>CIS 5.2.13: SSH MaxSessions setting changed</description>
+    <group>cis,ssh,sessions,</group>
+  </rule>
+  
+  <!-- 5.3 Configure PAM -->
+  <rule id="110515" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/pam.d|/etc/security/pwquality.conf</field>
+    <description>CIS 5.3: PAM configuration changed: $file</description>
+    <group>cis,pam,</group>
+  </rule>
+  
+  <!-- 5.4 User Accounts and Environment -->
+  <rule id="110516" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/login.defs|/etc/profile</field>
+    <description>CIS 5.4: Login configuration changed: $file</description>
+    <group>cis,login,environment,</group>
+  </rule>
+  
+  <!-- ==================== CIS 6: System Maintenance ==================== -->
+  
+  <!-- 6.1 System File Permissions -->
+  <rule id="110600" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/passwd|/etc/shadow|/etc/group|/etc/gshadow</field>
+    <description>CIS 6.1: Critical system file permissions changed: $file</description>
+    <group>cis,permissions,system_files,</group>
+  </rule>
+  
+  <!-- 6.1.1 /etc/passwd Permissions -->
+  <rule id="110601" level="10">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/passwd</field>
+    <description>CIS 6.1.1: /etc/passwd modified - verify permissions (0644) and ownership (root:root)</description>
+    <group>cis,permissions,passwd,</group>
+  </rule>
+  
+  <!-- 6.1.2 /etc/shadow Permissions -->
+  <rule id="110602" level="12">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/shadow</field>
+    <description>CIS 6.1.2: /etc/shadow modified - verify permissions (000 or 640) and ownership</description>
+    <group>cis,permissions,shadow,</group>
+  </rule>
+  
+  <!-- 6.2 User and Group Settings -->
+  <rule id="110603" level="10">
+    <if_sid>5901</if_sid>
+    <description>CIS 6.2: User/group account modified: $dstuser action on system accounts</description>
+    <group>cis,user_accounts,</group>
+  </rule>
+  
+  <!-- Root account modification -->
+  <rule id="110604" level="15">
+    <if_sid>5901</if_sid>
+    <field name="dstuser">root</field>
+    <description>CIS 6.2: ROOT ACCOUNT modified! Critical security event!</description>
+    <group>cis,user_accounts,root,security_risk,</group>
+  </rule>
+  
+  <!-- ==================== CIS Docker Benchmark ==================== -->
+  
+  <!-- Docker daemon configuration -->
+  <rule id="110700" level="8">
+    <if_sid>550</if_sid>
+    <field name="file">/etc/docker/daemon.json</field>
+    <description>CIS Docker: Docker daemon configuration changed</description>
+    <group>cis,docker,</group>
+  </rule>
+  
+  <!-- Docker container privileged mode -->
+  <rule id="110701" level="12">
+    <if_sid>18101</if_sid>
+    <field name="command">docker.*run.*--privileged|docker.*create.*--privileged</field>
+    <description>CIS Docker: Privileged container created - HIGH RISK!</description>
+    <group>cis,docker,privileged,security_risk,</group>
+  </rule>
+  
+  <!-- Docker host network mode -->
+  <rule id="110702" level="10">
+    <if_sid>18101</if_sid>
+    <field name="command">docker.*run.*--network host|docker.*create.*--network host</field>
+    <description>CIS Docker: Container with host network mode detected - potential risk</description>
+    <group>cis,docker,network,security_risk,</group>
+  </rule>
+  
+  <!-- Docker container with volume mount -->
+  <rule id="110703" level="8">
+    <if_sid>18101</if_sid>
+    <field name="command">docker.*run.*-v.*/etc:|docker.*run.*-v.*/var/run/docker.sock</field>
+    <description>CIS Docker: Container with sensitive volume mount detected</description>
+    <group>cis,docker,volume,security_risk,</group>
+  </rule>
+  
+</group>

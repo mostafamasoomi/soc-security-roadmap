@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Active Response Rules for Wazuh
+  Automated response to threats
+  Generated: 2026-07-07
+-->
+<ossec_config>
+  
+  <!-- ==================== Built-in Active Responses ==================== -->
+  
+  <!-- Host Denial for critical attacks -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>host-deny</command>
+    <location>defined-agent</location>
+    <rules_id>1002</rules_id>
+  </active-response>
+  
+  <!-- Firewall Drop for network attacks -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>local</location>
+    <rules_id>1001</rules_id>
+  </active-response>
+  
+  <!-- Firewall Drop for brute force -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>defined-agent</location>
+    <rules_id>5712</rules_id>
+    <timeout>1800</timeout>
+  </active-response>
+  
+  <!-- ==================== Custom Active Responses ==================== -->
+  
+  <!-- Block IP on Brute Force -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>defined-agent</location>
+    <rules_id>100601</rules_id>
+    <timeout>3600</timeout>
+  </active-response>
+  
+  <!-- Block IP on FortiGate Brute Force -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>defined-agent</location>
+    <rules_id>800502</rules_id>
+    <timeout>3600</timeout>
+  </active-response>
+  
+  <!-- Block on Credential Dumping -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>host-deny</command>
+    <location>defined-agent</location>
+    <rules_id>100600</rules_id>
+    <timeout>7200</timeout>
+  </active-response>
+  
+  <!-- Block on Malware Detection -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>defined-agent</location>
+    <rules_id>800301</rules_id>
+    <timeout>86400</timeout>
+  </active-response>
+  
+  <!-- Block on Destructive Commands -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>host-deny</command>
+    <location>defined-agent</location>
+    <rules_id>101200</rules_id>
+    <timeout>86400</timeout>
+  </active-response>
+  
+  <!-- Block on Reverse Shell -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>host-deny</command>
+    <location>defined-agent</location>
+    <rules_id>101000</rules_id>
+    <timeout>86400</timeout>
+  </active-response>
+  
+  <!-- Block on DDoS Detection -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>defined-agent</location>
+    <rules_id>800501</rules_id>
+    <timeout>3600</timeout>
+  </active-response>
+  
+  <!-- Block on Port Scan -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>defined-agent</location>
+    <rules_id>800500</rules_id>
+    <timeout>1800</timeout>
+  </active-response>
+  
+  <!-- Block on Privilege Escalation -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>host-deny</command>
+    <location>defined-agent</location>
+    <rules_id>100401</rules_id>
+    <timeout>7200</timeout>
+  </active-response>
+  
+  <!-- Block on Defense Evasion -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>host-deny</command>
+    <location>defined-agent</location>
+    <rules_id>100502</rules_id>
+    <timeout>86400</timeout>
+  </active-response>
+  
+  <!-- Block on Exfiltration -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>firewall-drop</command>
+    <location>defined-agent</location>
+    <rules_id>101100</rules_id>
+    <timeout>86400</timeout>
+  </active-response>
+  
+  <!-- Block on Root Account Modification -->
+  <active-response>
+    <disabled>no</disabled>
+    <command>host-deny</command>
+    <location>defined-agent</location>
+    <rules_id>110604</rules_id>
+    <timeout>86400</timeout>
+  </active-response>
+  
+</ossec_config>
